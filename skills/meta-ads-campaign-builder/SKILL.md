@@ -61,6 +61,7 @@ Quick rules if that skill is not available:
 | Ad set **from scratch** (no reference: country, age, gender, custom audiences, Advantage+)       | `createCampaign`, ad sets in from-scratch mode                              |
 | Add ad sets to a campaign already running                                                        | `copyReferenceCampaign` with `destination: { mode: 'EXISTING' }`            |
 | Add a creative to an ad set that is already learning                                             | `createAdsInAdSet` (keeps delivery history; a cloned ad set starts at zero) |
+| **WhatsApp** campaign (ads open a WhatsApp conversation)                                         | `createCampaign`, ad sets in from-scratch mode (see below)                  |
 
 Constraints to check before proposing:
 
@@ -74,6 +75,24 @@ Constraints to check before proposing:
   set.
 - Adding ad sets to an **active** CBO campaign starts delivery at once and redistributes
   its budget: warn the user, prefer paused ad sets.
+
+#### WhatsApp campaigns
+
+- Shape: objective `OUTCOME_ENGAGEMENT`, ad set `optimizationGoal: CONVERSATIONS`,
+  `billingEvent: IMPRESSIONS`, `destinationType: WHATSAPP`,
+  `promotedObject: { pageId, whatsappPhoneNumber }`. Ads need no link.
+- **The number**: ask the user which WhatsApp number receives the conversations, in E.164
+  (`+5516936180293`). No tool can list a Page's numbers or read an ad set's number, so
+  never guess one. Omitted, Meta uses the Page's default number; the number cannot change
+  after publish (a new ad set is the only fix).
+- The number must already be linked to the Page (Page settings → Linked accounts →
+  WhatsApp, a code sent to the phone; no tool does it). Otherwise Meta refuses with
+  100/2446886 and the creation rolls back.
+- Duplicating a WhatsApp ad set: when Meta refuses the copy, OneClick does not recreate it
+  (it would land on the Page's default number). Tell the user to duplicate it in Ads
+  Manager, or build a new WhatsApp campaign with the number they give.
+- After creation, ask the user to check the number in Ads Manager (ad set → Conversion
+  location → WhatsApp): Meta never reports it back.
 
 ### 4. Choose the creatives
 
@@ -151,6 +170,7 @@ agrees, then tell them you reported it.
 - `en/validated-campaigns` and `en/validated-campaigns/<slug>` — each structure
 - `en/meta/create-and-duplicate-campaigns` — the same flow in the app
 - `en/mcp/lead-ads-forms` — instant forms
+- `en/mcp/whatsapp-campaigns` — WhatsApp campaigns and choosing the number
 - `en/mcp/edit-campaigns-ad-sets-and-ads-with-ai` — changing what exists
 - `en/optimizations/best-practices-and-measuring-performance`
 
