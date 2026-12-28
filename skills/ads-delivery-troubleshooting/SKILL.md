@@ -85,8 +85,9 @@ pagamento**).
    issue: Meta gave no detail through the API; send the user to the ad in Ads Manager.
    `account.status` other than `ACTIVE` (e.g. `UNSETTLED`, a payment problem) holds every
    ad back.
-3. Something changed: `listChangeHistoryFromMeta` (edits by a person or by Meta);
-   OneClick's own actions: `listOptimizationActions`.
+3. Something changed: `listChangeHistoryFromMeta` (edits by a person or by Meta; pass
+   `origins: ["manual", "meta", "oneclick"]` to include the changes made through
+   OneClick). Why OneClick's optimizer acted: `listOptimizationActions`.
 4. Ad set settings that starve delivery: `getAdSetFromMeta` (end date in the past, a low
    bid or cost cap).
 
