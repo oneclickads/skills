@@ -114,8 +114,9 @@ Work top-down and say which level explains it:
    issue is its status: Meta gave no detail through the API; send the user to the ad in
    Ads Manager to read the notice there.
 3. **Something changed**: `listChangeHistoryFromMeta` (up to 90 days) shows edits by a
-   person (`manual`) or by Meta (`meta`), with before/after and who. OneClick's own
-   optimizer actions are not in it: for those, skill `optimization-setup`.
+   person (`manual`) or by Meta (`meta`), with before/after and who. Changes made
+   through OneClick are left out unless `origins` includes `oneclick`; for why the
+   optimizer acted, skill `optimization-setup`.
 4. **Ad set settings**: `getAdSetFromMeta` — an `endTime` in the past, a low `bidAmount`,
    CBO minimums above the campaign budget (Meta refuses activation), narrowed placements.
 5. **OneClick blocked**: `listMetaPendingActions` lists what only the advertiser can clear
